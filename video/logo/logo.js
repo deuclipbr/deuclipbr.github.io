@@ -62,8 +62,8 @@ window.logo = (qual, pal = 'laranja', LW = 1080, LH = 1080) => {
     g.rotation.set(0.16, -0.5, -0.2); g.position.set(0.05, 0.02, 0); g.scale.setScalar(0.98);
   }
   if (qual === 4) { // globo + DC
-    const [f1, f2, mar, terra, cD, cC, placa] = { azul: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0], azulplaca: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0xffc20e], laranja: ['#5a1a08', '#140a07', 0x2a1d17, 0xff4212, 0xfff1dc, 0xffc20e, 0] }[pal];
-    const az = pal !== 'laranja'; fundo(f1, f2); luz(az ? 0x4d8dff : 0xff5a20, 60, 4, -2, 3); luz(az ? 0x9cc4ff : 0xffc060, 40, -4, 3, -2);
+    const [f1, f2, mar, terra, cD, cC, placa] = { azul: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0], azulplaca: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0xffc20e], laranja: ['#5a1a08', '#140a07', 0x2a1d17, 0xff4212, 0xfff1dc, 0xffc20e, 0], laranjaplaca: ['#5a1a08', '#140a07', 0x2a1d17, 0xff4212, 0xfff1dc, 0xffc20e, 0xfff1dc] }[pal];
+    const az = !pal.startsWith('laranja'); fundo(f1, f2); luz(az ? 0x4d8dff : 0xff5a20, 60, 4, -2, 3); luz(az ? 0x9cc4ff : 0xffc060, 40, -4, 3, -2);
     const y = placa ? 0.22 : 0, g = globo(1.68, -52, terra, mar); g.rotation.set(0.12, 0, 0.16); g.position.y = y; sc.add(g);
     const anel = S(new THREE.TorusGeometry(2.08, 0.1, 32, 160), M(0xffffff)); anel.rotation.set(1.28, 0.32, 0); anel.position.y = y; sc.add(anel);
     const L = new THREE.Group(), D = T('D', 1.42, 0.42, M(cD), M(az ? 0xa9bfe8 : 0xc9a57c)), C = T('C', 1.42, 0.42, M(cC), M(az ? 0x8c0f10 : 0xb97a00)); D.position.set(-0.56, 0.06, 0); C.position.set(0.56, -0.06, 0.22); L.add(D, C); L.position.set(0, y - 0.02, 1.75); L.rotation.set(-0.08, 0.24, 0.05); sc.add(L);
@@ -74,6 +74,8 @@ window.logo = (qual, pal = 'laranja', LW = 1080, LH = 1080) => {
     const R = pe ? 2.0 : 3.3, y = pe ? -2.15 : -3.35, g = globo(R, -57, 0xe23c0c, 0x1d1410, true); g.rotation.set(pe ? -0.5 : -0.95, 0, 0.08); g.position.y = y; sc.add(g);
     const an = (q, e, c) => { const a = S(new THREE.TorusGeometry(R * q, e, 24, 300), M(c)); a.rotation.set(pe ? 1.3 : 1.2, 0.22, 0); a.position.y = y + (pe ? 0.75 : 1.3); sc.add(a); };
     an(1.16, 0.04, 0xffffff); an(1.23, 0.018, 0xffc20e);
+    const tx = T('NOTÍCIAS', pe ? 0.29 : 0.74, pe ? 0.14 : 0.26, M(0xfff1dc), M(0xff4212)); tx.position.set(0, pe ? 0.42 : 1.02, 0.3); tx.rotation.set(-0.12, 0.16, 0); sc.add(tx);
+    const fr = new THREE.DirectionalLight(0xfff2e0, 1.5); fr.position.set(0, 1, 8); fr.target = tx; sc.add(fr);
     let v = 7; const rnd = () => (v = (v * 16807) % 2147483647) / 2147483647; const m = new THREE.MeshBasicMaterial({ color: 0xffd9b0 });
     for (let i = 0; i < 110; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.008 + rnd() * 0.018, 8, 6), m); p.position.set((rnd() - 0.5) * 14, (rnd() - 0.5) * 12, -4); sc.add(p); }
   }
