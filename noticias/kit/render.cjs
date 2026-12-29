@@ -13,7 +13,7 @@ async function pagina() {
 }
 async function parte(k, F, tmp) {
   const q = await pagina(), arq = `${tmp}/${k}.mp4`;
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', arq], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '21', '-maxrate', '6M', '-bufsize', '12M', '-threads', '1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', arq], { stdio: ['pipe', 'inherit', 'inherit'] });
   const fim = new Promise((ok) => ff.on('close', ok));
   for (let f = Math.floor(F * k / N); f < Math.floor(F * (k + 1) / N); f++) if (!ff.stdin.write(await q.foto(f / FPS))) await new Promise((r) => ff.stdin.once('drain', r));
   ff.stdin.end(); if (await fim) throw Error('ffmpeg falhou'); await q.b.close(); return arq;
