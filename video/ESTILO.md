@@ -20,3 +20,10 @@ Feitos com HyperFrames (HTML -> MP4). O Claude escreve e renderiza; você manda 
 
 Os textos e cores ficam em `data-composition-variables`, no topo do `index.html`.
 A trilha é gerada por `python3 trilha.py`.
+
+## Notícia narrada em 3D (`noticia-cuba/`)
+1. `src/narrar.py`: roteiro, gera voz (Edge TTS, pt-BR) e o tempo de cada palavra.
+2. `python3 montar.py`: legendas, som e cena 3D (`src/cena.js`).
+3. `node src/render.cjs ../out/eua-cuba.mp4 4`: renderiza (precisa do Playwright e do FFmpeg).
+
+Regras para notícia: conferir em mais de uma fonte, dizer quem afirma cada coisa quando os lados divergem, e mostrar fontes e data no fim.
