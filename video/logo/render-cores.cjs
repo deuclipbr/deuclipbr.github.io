@@ -1,0 +1,6 @@
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'); const o = path.resolve(__dirname, '../out/logo');
+const L = ['laranja', 'azul', 'escuro', 'amarelo'], NM = ['A. Laranja', 'B. Azul', 'C. Escuro', 'D. Amarelo'];
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  await Promise.all(L.map(async (i) => { const p = await b.newPage({ viewport: { width: 1080, height: 1080 } }); p.on('pageerror', (e) => console.log(i, e.message)); await p.setContent('<body style="margin:0"></body>'); await p.addScriptTag({ path: o + '/logo.js' }); await p.evaluate((i) => logo(3, i), i); await p.screenshot({ path: `${o}/mic-${i}.png`, timeout: 90000 }); }));
+  const p = await b.newPage({ viewport: { width: 1700, height: 560 } }); const im = (i, s) => `<img src="data:image/png;base64,${fs.readFileSync(`${o}/mic-${i}.png`, 'base64')}" style="width:${s}px;border-radius:50%;margin:0 8px">`;
+  await p.setContent(`<body style="margin:20px;background:#fff;display:flex;font:700 26px sans-serif;text-align:center">` + L.map((i, n) => `<div style="width:417px">${im(i, 370)}<br><br>${im(i, 90)}${im(i, 44)}<br>${NM[n]}</div>`).join('')); await p.screenshot({ path: o + '/cores.png' }); await b.close(); })();

@@ -7,8 +7,15 @@ import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { feature } from 'topojson-client';
 import atlas from 'world-atlas/land-50m.json';
 import ttf from '../noticia-cuba/src/archivo.ttf';
-const OR = 0xff4212, CR = 0xfff1dc, AM = 0xffc20e, INK = 0x17110d;
-window.logo = (qual) => {
+// paletas: [fundo claro, fundo escuro, texto CLIP, anel, cubo, tinta]
+const PAL = {
+  laranja: ['#ff7236', '#c92503', 0xff4212, 0xffc20e, 0xfff1dc, 0x17110d],
+  azul: ['#1f4fd8', '#071a4d', 0xe0201b, 0xffc20e, 0xffffff, 0x0a1638],
+  escuro: ['#3a4152', '#0c0f16', 0xff4212, 0xff4212, 0xffffff, 0x12151c],
+  amarelo: ['#ffd84a', '#f2a900', 0xe0201b, 0xe0201b, 0xffffff, 0x17110d],
+};
+window.logo = (qual, pal = 'laranja') => {
+  const [F1, F2, OR, AM, CR, INK] = PAL[pal];
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(2160, 2160, false); document.body.innerHTML = ''; document.body.append(r.domElement); r.domElement.style.cssText = 'width:1080px;height:1080px;display:block';
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture; sc.environmentIntensity = 0.5;
@@ -44,7 +51,7 @@ window.logo = (qual) => {
     g.rotation.set(-0.12, 0.3, 0.05); g.position.y = 0.05; g.scale.setScalar(0.96);
   }
   if (qual === 3) { // microfone de reportagem
-    fundo('#ff7236', '#c92503'); luz(0xffe0b0, 40, 4, 3, 4); sombra(-1.5);
+    fundo(F1, F2); luz(0xffe0b0, 40, 4, 3, 4); sombra(-1.5);
     const g = new THREE.Group(); sc.add(g);
     const cab = S(new THREE.SphereGeometry(0.78, 96, 64), M(0x2a2422, { roughness: 0.75, clearcoat: 0.1 })); cab.position.y = 1.35; cab.scale.y = 1.06; g.add(cab);
     const N = 1500, pt = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 8), M(0x4d4440, { roughness: 0.5 }), N), m4 = new THREE.Matrix4(); for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, q = Math.sqrt(1 - y * y), a = i * 2.399963; m4.makeTranslation(0.78 * q * Math.cos(a), 1.35 + 0.827 * y, 0.78 * q * Math.sin(a)); pt.setMatrixAt(i, m4); } pt.castShadow = true; g.add(pt);
