@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR" data-composition-variables='[{"id": "gancho1", "type": "string", "label": "gancho1", "default": "SEU VÍDEO"}, {"id": "gancho2", "type": "string", "label": "gancho2", "default": "É LONGO."}, {"id": "virada1", "type": "string", "label": "virada1", "default": "A ATENÇÃO"}, {"id": "virada2", "type": "string", "label": "virada2", "default": "É CURTA."}, {"id": "corte", "type": "string", "label": "corte", "default": "CORTA."}, {"id": "clipe1", "type": "string", "label": "clipe1", "default": "VIRA"}, {"id": "clipe2", "type": "string", "label": "clipe2", "default": "CLIPE."}, {"id": "marca1", "type": "string", "label": "marca1", "default": "DEU"}, {"id": "marca2", "type": "string", "label": "marca2", "default": "CLIP"}, {"id": "arroba", "type": "string", "label": "arroba", "default": "@deuclipbr"}, {"id": "fundo", "type": "color", "label": "fundo", "default": "#FF4B1F"}, {"id": "tinta", "type": "color", "label": "tinta", "default": "#15110E"}, {"id": "creme", "type": "color", "label": "creme", "default": "#FFF1DC"}, {"id": "destaque", "type": "color", "label": "destaque", "default": "#FFC917"}]'>
+<head><meta charset="utf-8"><title>DeuClip</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Archivo Black";src:url("assets/fonts/archivo-black-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:800;src:url("assets/fonts/inter-latin-800-normal.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Archivo Black";color:var(--tinta)}
+.bg{position:absolute;inset:0}
+#bg0,#bg0b{background:var(--fundo)} #bg1{background:var(--creme)} #bg2{background:var(--destaque)} #bg3{background:var(--tinta)}
+.t{position:absolute;left:120px;top:300px;z-index:5;line-height:1;letter-spacing:-3px;font-size:112px}
+.m{display:block;overflow:hidden;padding:12px 0 6px} .l{display:block;white-space:nowrap}
+.big{font-size:176px;letter-spacing:-6px}
+#final{top:430px;font-size:260px;letter-spacing:-10px;color:var(--creme)}
+#l-marca2{color:var(--fundo)}
+#l-arroba{font-family:"Inter";font-weight:800;font-size:60px;letter-spacing:0;padding-bottom:10px}
+#strip{position:absolute;inset:0;z-index:6}
+.seg{position:absolute;top:680px;width:270px;height:480px}
+#s1{left:135px} #s2{left:405px} #s3{left:675px}
+.in{position:absolute;inset:0;overflow:hidden;clip-path:inset(150px 0px 150px 0px round 0px)}
+.head{position:absolute;left:95px;top:170px;width:80px;height:80px;border-radius:50%;background:var(--creme)}
+.body{position:absolute;left:55px;top:262px;width:160px;height:260px;border-radius:80px 80px 0 0;background:var(--creme)}
+.cap{position:absolute;left:35px;height:22px;border-radius:11px;background:var(--fundo)}
+.c1{top:388px;width:200px} .c2{top:422px;width:130px}
+#head-line{position:absolute;left:131px;top:790px;width:8px;height:260px;background:var(--tinta);z-index:4}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+<div class="bg" id="bg0"></div><div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg0b"></div><div class="bg" id="bg3"></div>
+<div id="strip"><div class="seg" id="s1"><div class="in" style="background:#15110E"><i class="head"></i><i class="body"></i><b class="cap c1"></b><b class="cap c2"></b></div></div><div class="seg" id="s2"><div class="in" style="background:#2B4BFF"><i class="head"></i><i class="body"></i><b class="cap c1"></b><b class="cap c2"></b></div></div><div class="seg" id="s3"><div class="in" style="background:#0E8A5F"><i class="head"></i><i class="body"></i><b class="cap c1"></b><b class="cap c2"></b></div></div><div id="head-line"></div></div>
+<div class="t clip" id="gancho" data-start="0" data-duration="1.5" data-track-index="1"><span class="m"><span class="l " id="l-gancho1" data-var-text="gancho1">SEU VÍDEO</span></span><span class="m"><span class="l " id="l-gancho2" data-var-text="gancho2">É LONGO.</span></span></div>
+<div class="t clip" id="virada" data-start="1.5" data-duration="2" data-track-index="1"><span class="m"><span class="l " id="l-virada1" data-var-text="virada1">A ATENÇÃO</span></span><span class="m"><span class="l " id="l-virada2" data-var-text="virada2">É CURTA.</span></span></div>
+<div class="t big clip" id="cortar" data-start="3.5" data-duration="2.5" data-track-index="1"><span class="m"><span class="l " id="l-corte" data-var-text="corte">CORTA.</span></span></div>
+<div class="t big clip" id="clipes" data-start="6" data-duration="3.25" data-track-index="1"><span class="m"><span class="l " id="l-clipe1" data-var-text="clipe1">VIRA</span></span><span class="m"><span class="l " id="l-clipe2" data-var-text="clipe2">CLIPE.</span></span></div>
+<div class="t clip" id="final" data-start="9.25" data-duration="2.75" data-track-index="1"><span class="m"><span class="l " id="l-marca1" data-var-text="marca1">DEU</span></span><span class="m"><span class="l " id="l-marca2" data-var-text="marca2">CLIP</span></span><span class="m"><span class="l " id="l-arroba" data-var-text="arroba">@deuclipbr</span></span></div>
+<audio id="trilha" src="assets/trilha.wav" data-start="0" data-duration="12" data-track-index="2" data-volume="0.8"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const up = (s, t, d = 0.45) => tl.fromTo(s, { yPercent: 115 }, { yPercent: 0, duration: d, ease: "power4.out", stagger: 0.09 }, t);
+const wipe = (s, t) => tl.fromTo(s, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" }, t);
+// 1. gancho: ja escrito no quadro 0; a tira do video longo desliza
+tl.fromTo("#strip", { x: 520, scale: 1.9 }, { x: -420, scale: 1.9, duration: 3, ease: "none" }, 0);
+tl.set("#head-line", { opacity: 0 }, 0);
+wipe("#bg1", 1.35); up("#virada .l", 1.5);
+// 2. corte: a tira inteira aparece, a agulha corre e corta em 4.0 e 4.5
+wipe("#bg2", 3.3); up("#cortar .l", 3.5);
+tl.to("#strip", { x: 0, scale: 1, duration: 0.5, ease: "power3.inOut" }, 3);
+tl.set("#head-line", { opacity: 1 }, 3.5);
+tl.to("#head-line", { x: 270, duration: 0.5, ease: "power2.in" }, 3.5);
+tl.to("#s1", { x: -30, rotation: -3, duration: 0.3, ease: "back.out(3)" }, 4);
+tl.to("#head-line", { x: 540, duration: 0.5, ease: "power2.in" }, 4);
+tl.to("#s3", { x: 30, rotation: 3, duration: 0.3, ease: "back.out(3)" }, 4.5);
+tl.to("#head-line", { x: 850, opacity: 0, duration: 0.4, ease: "power2.in" }, 4.6);
+tl.to(["#s1", "#s2", "#s3"], { y: (i) => [-14, 18, -8][i], duration: 0.9, ease: "sine.inOut" }, 5);
+// 3. cada pedaco cresce e vira um clipe vertical
+wipe("#bg0b", 5.85);
+up("#clipes .l", 6);
+tl.to(["#s1", "#s2", "#s3"], { y: 90, rotation: 0, duration: 0.4, ease: "power3.out" }, 6);
+["#s1", "#s2", "#s3"].forEach((s, i) => {
+  const t = 6.35 + i * 0.15;
+  tl.to(s + " .in", { clipPath: "inset(0px 0px 0px 0px round 28px)", duration: 0.5, ease: "back.out(1.6)" }, t);
+  tl.fromTo(s + " .cap", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, stagger: 0.12, ease: "power3.out" }, t + 0.4);
+  tl.to(s + " .cap", { scaleX: (j) => [0.6, 1.4][j], duration: 0.3, ease: "power3.inOut" }, 7.6 + i * 0.12);
+  tl.to(s, { y: 60, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.1 + i * 0.12);
+  tl.to(s, { y: -1500, duration: 0.5, ease: "power3.in" }, 8.75 + i * 0.07);
+});
+// 4. assinatura
+wipe("#bg3", 9.05); up("#final .l", 9.35, 0.55);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body></html>
