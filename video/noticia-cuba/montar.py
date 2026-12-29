@@ -2,8 +2,8 @@
 import json, os, re, subprocess, math, random, array, wave, html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 V = json.load(open('voz/voz.json')); GAP = .3
-DEST = {'atacaram','Cuba','Havana','32 bombas','drones','nega','ferida','rompeu','inaceitável','Rússia','China','ONU','terminamos','DeuClip','28 de dezembro'}
-ROT = [("ESTADOS UNIDOS x CUBA",""),("PORTO DE HAVANA","28 de dezembro de 2026"),("SEGUNDO TRUMP","Cuba nega a acusação"),("SEGUNDO CUBA","EUA dizem que havia ameaça"),("RELAÇÕES ROMPIDAS","anúncio de Havana"),("LULA","em carta à ONU"),("CONSELHO DE SEGURANÇA","reunião marcada para 29/12"),("DONALD TRUMP","tradução livre"),("@deuclipbr","")]
+DEST = {'atacaram','Cuba','Havana','32 bombas','drones','nega','ferida','rompeu','inaceitável','Rússia','China','ONU','terminamos','DeuClip','Notícias','28 de dezembro'}
+ROT = [("ESTADOS UNIDOS x CUBA",""),("PORTO DE HAVANA","28 de dezembro de 2026"),("SEGUNDO TRUMP","Cuba nega a acusação"),("SEGUNDO CUBA","EUA dizem que havia ameaça"),("RELAÇÕES ROMPIDAS","anúncio de Havana"),("LULA","em carta à ONU"),("CONSELHO DE SEGURANÇA","29/12, 12h (Brasília)"),("DONALD TRUMP","tradução livre"),("@deuclipnoticias","")]
 t = 0.0; cenas = []; caps = []
 for i, L in enumerate(V):
     fim = L['words'][-1][1] + L['words'][-1][2]; dur = fim + GAP + (1.3 if i == len(V)-1 else 0)
@@ -62,11 +62,13 @@ open('index.html','w').write(f'''<!doctype html>
 .rot i{{display:table;font-style:normal;font-size:32px;margin:10px auto 0;padding:4px 18px;border-radius:10px;background:#15110E}}
 .cap{{position:absolute;left:110px;top:1140px;width:788px;text-align:center;font-size:50px;line-height:1.25;white-space:nowrap}}
 .cap span{{display:inline-block;padding:2px 8px;border-radius:12px}} .cap .d{{background:#FFC917;color:#15110E;padding:2px 16px}}
+#marca{{position:absolute;left:144px;top:395px;width:720px}} #logo{{width:720px;display:block}}
 #fontes{{position:absolute;left:120px;top:1010px;width:768px;text-align:center;font-size:28px;line-height:1.4}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOT:.3f}" data-width="1080" data-height="1920">
 <canvas id="tela" width="1080" height="1920"></canvas>
 {chr(10).join(H)}
+<div class="clip" id="marca" data-start="{fim}" data-duration="{TOT-fim:.3f}" data-track-index="6"><img id="logo" src="assets/logo-dc.png" alt=""></div>
 <div class="clip" id="fontes" data-start="{fim}" data-duration="{TOT-fim:.3f}" data-track-index="4">Fontes: AP, NPR, CBC, SBT News<br>Informações até 29/12/2026</div>
 <audio id="som" src="assets/som.wav" data-start="0" data-duration="{TOT:.3f}" data-track-index="5" data-volume="1"></audio>
 </div>
@@ -76,6 +78,8 @@ const tl = gsap.timeline({{paused:true}});
 const rel = {{t:0}};
 tl.to(rel,{{t:{TOT:.3f},duration:{TOT:.3f},ease:"none",onUpdate:()=>desenhar(rel.t)}},0);
 {chr(10).join(J)}
+tl.fromTo("#logo",{{scale:.2,rotation:-14}},{{scale:1,rotation:0,duration:.6,ease:"back.out(1.6)"}},{fim});
+tl.to("#logo",{{scale:1.05,duration:{TOT-fim-.6:.3f},ease:"none"}},{fim+.6:.3f});
 desenhar(0);
 window.addEventListener("hf-seek",(e)=>desenhar(e.detail.time));
 window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl;

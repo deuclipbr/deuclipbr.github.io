@@ -96,8 +96,7 @@ export function iniciar(canvas, CENAS) {
   const tampo = mesh(new THREE.TorusGeometry(1.0, 0.13, 16, 64, Math.PI * 1.7), mat(0x9a6a43)); tampo.rotation.set(-Math.PI / 2, 0, -Math.PI * 0.35); tampo.scale.z = 0.6; mesa.add(tampo);
   const cad = []; for (let i = 0; i < 15; i++) { const a = -Math.PI * 0.35 + Math.PI * 1.7 * (i + 0.5) / 15; const c = caixa(0.2, 0.34, 0.2, mat(i === 6 || i === 8 ? AM : AZ), 0.06); c.position.set(Math.cos(a) * 1.33, 0.05, -Math.sin(a) * 1.33); c.rotation.y = a + Math.PI / 2; mesa.add(c); cad.push(c); }
   const pr = placa(bandeira.russia, 0.95, 0.63), pch = placa(bandeira.china, 0.95, 0.63); G[6].add(pr, pch);
-  // 8: assinatura
-  const deu = texto('DEU', 0.92, CR, 0.4), clip = texto('CLIP', 0.92, OR, 0.4); G[8].add(deu, clip);
+  // 8: assinatura (logo em HTML)
 
   const pop = (o, t, s = 1) => { const k = Math.max(0.0001, back(t / 0.45)) * s; o.scale.setScalar(k); };
   return function desenhar(T) {
@@ -135,7 +134,6 @@ export function iniciar(canvas, CENAS) {
     if (i === 5) { const q = w('inaceitável'); pop(pb, t); pb.position.set(0, 0.6, 0); q5.forEach((m, k) => { m.visible = q > -0.05; pop(m, q + 0.05 - k * 0.1); m.position.set(0, -0.4 - k * 0.56, 0.2); }); }
     if (i === 6) { mesa.position.set(0, -0.75, 0); mesa.rotation.set(0.42, t * 0.12 - 0.15, 0); pop(mesa, w('pediram') + 0.5); mesa.visible = w('pediram') > -0.5; pop(pr, t); pop(pch, w('China')); pch.visible = w('China') > 0; pr.position.set(-0.62, 0.85, 0); pch.position.set(0.62, 0.85, 0); cad.forEach((x, k) => { x.position.y = 0.05 + ((k === 6 || k === 8) ? 0.14 * out(w('reunião') / 0.4) : 0); }); }
     if (i === 7) { const q = w('ainda'); pop(pe, t); pe.position.set(0, 0.55, 0); q7.forEach((m, k) => { m.visible = q > -0.05; pop(m, q + 0.05 - k * 0.45); if (k && q < 0.4) m.visible = false; m.position.set(0, -0.4 - k * 0.46, 0.2); }); }
-    if (i === 8) { [deu, clip].forEach((m, k) => { pop(m, t - 0.05 - k * 0.12); m.position.set(0, 0.78 - k * 1.1, 0); m.rotation.y = 0.35 * Math.exp(-t * 2.5) * (k ? -1 : 1); }); }
     r.render(sc, cam);
   };
 }

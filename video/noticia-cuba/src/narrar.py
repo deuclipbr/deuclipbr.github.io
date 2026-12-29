@@ -9,7 +9,7 @@ L=["Os Estados Unidos atacaram Cuba.",
 "Lula chamou a ação de inaceitável.",
 "Rússia e China pediram reunião de emergência na ONU.",
 "E Trump avisou: ainda não terminamos.",
-"O que vem agora? Segue o DeuClip."]
+"O que vem agora? Siga o DeuClip Notícias."]
 async def one(i,t):
     c=edge_tts.Communicate(t,"pt-BR-AntonioNeural",rate="+12%",boundary="WordBoundary",proxy=os.environ.get("HTTPS_PROXY"))
     w=[]

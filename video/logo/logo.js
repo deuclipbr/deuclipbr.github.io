@@ -16,7 +16,7 @@ const PAL = {
 };
 window.logo = (qual, pal = 'laranja') => {
   const [F1, F2, OR, AM, CR, INK] = PAL[pal] ?? PAL.laranja;
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(2160, 2160, false); document.body.innerHTML = ''; document.body.append(r.domElement); r.domElement.style.cssText = 'width:1080px;height:1080px;display:block';
+  const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(2160, 2160, false); document.body.innerHTML = ''; document.body.append(r.domElement); r.domElement.style.cssText = 'width:1080px;height:1080px;display:block';
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture; sc.environmentIntensity = 0.5;
   const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50); cam.position.set(0, 0, 10);
@@ -26,7 +26,7 @@ window.logo = (qual, pal = 'laranja') => {
   const S = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; return x; };
   const font = new Font(new TTFLoader().parse(ttf.buffer.slice(ttf.byteOffset, ttf.byteOffset + ttf.byteLength)));
   const T = (s, size, depth, m, lado) => { const g = new TextGeometry(s, { font, size, depth, curveSegments: 20, bevelEnabled: true, bevelSize: size * 0.022, bevelThickness: size * 0.05, bevelSegments: 6 }); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, 0); return S(g, lado ? [m, lado] : m); };
-  const fundo = (a, b) => { const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), g = x.createRadialGradient(512, 430, 40, 512, 512, 700); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sc.background = t; };
+  const fundo = (a, b) => { if (window.TRANSP) return; const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), g = x.createRadialGradient(512, 430, 40, 512, 512, 700); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; sc.background = t; };
   const sombra = (z) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.38 })); p.receiveShadow = true; p.position.z = z; sc.add(p); };
   const play = (R, d, m) => { const s = new THREE.Shape(), q = R * 0.22, P = [0, 1, 2].map((i) => new THREE.Vector2(R * Math.cos(i * 2.0944), R * Math.sin(i * 2.0944))); P.forEach((p, i) => { const a = P[(i + 2) % 3], n = P[(i + 1) % 3], A = p.clone().add(a.clone().sub(p).setLength(q)), B = p.clone().add(n.clone().sub(p).setLength(q)); i ? s.lineTo(A.x, A.y) : s.moveTo(A.x, A.y); s.quadraticCurveTo(p.x, p.y, B.x, B.y); }); s.closePath(); return S(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.07, bevelSegments: 8, curveSegments: 16 }), m); };
   const globo = (R, lon0, cor, mar) => {
