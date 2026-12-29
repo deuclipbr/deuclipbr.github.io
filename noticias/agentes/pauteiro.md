@@ -14,6 +14,7 @@
 Escreva `pauta.md` na pasta do vídeo:
 - assunto, posição e volume no Trends, data e hora;
 - gancho em até 6 palavras;
+- clima da trilha (tabela no LEIA-ME.md) e o motivo em uma linha;
 - 5 a 8 fatos, cada um com link, e a marca **[2 fontes]** ou **[1 fonte]**. Fato com uma fonte só entra no vídeo apenas com "segundo ...";
 - o que é disputado e quem afirma o quê;
 - o que ainda não se sabe. Nunca adivinhar desfecho nem número;

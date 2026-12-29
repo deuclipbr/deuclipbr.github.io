@@ -16,9 +16,27 @@ $P kit/tendencias.py                    # assuntos em alta no Google Trends Bras
 # a pasta do vídeo fica fora do repositório e começa como cópia do exemplo-base-cuba
 $P kit/mapa.py PASTA                    # mapa.json -> mapas, satélite e fronteiras
 $P kit/narrar.py PASTA                  # roteiro.json -> voz e tempo de cada palavra
-$P kit/montar.py PASTA                  # efeitos.json -> trilha e legendas; mostra o tempo das palavras
+$P kit/montar.py PASTA CLIMA            # voz, trilha do clima e legendas; mostra o tempo das palavras
 node kit/render.cjs PASTA 0 2 5 9       # folha.jpg só com esses segundos, para conferir
 node kit/render.cjs PASTA               # video.mp4 e capa.jpg, cerca de 1 minuto
 ```
+
+## Trilha: cada assunto com a sua música de filme
+
+A pauta escolhe um clima pelo **sentimento da notícia**, não pelo gancho engraçado. Na dúvida entre dois, use o mais sóbrio.
+
+| Clima | Para |
+|---|---|
+| `guerra` | guerra, ataque, conflito armado |
+| `tensao` | política, diplomacia, crise, justiça, segurança |
+| `misterio` | curiosidade, "por que...?", natureza estranha |
+| `tristeza` | tragédia, acidente, desastre, luto |
+| `esperanca` | ciência, saúde, espaço, conquista, boa notícia |
+| `esporte` | futebol, olimpíada, disputa, recorde |
+| `economia` | dinheiro, preços, empresas, tecnologia, consumo |
+| `alegre` | cultura, festa, bichos, comida, viral leve |
+| `historia` | história, aniversário de fato, descoberta antiga |
+
+Notícia com morte ou sofrimento nunca leva `alegre`, `esporte` nem `misterio`. As músicas são compostas pelo `kit/trilha.py`; não usar trilha de filme nem música de terceiros, que têm dono. Se nenhum clima servir, dá para criar outro no próprio arquivo.
 
 `historico.md` lista o que já foi feito, para não repetir assunto. Este repositório é público: não colocar aqui dado pessoal, senha nem e-mail.
