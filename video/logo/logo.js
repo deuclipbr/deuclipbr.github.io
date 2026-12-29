@@ -15,7 +15,7 @@ const PAL = {
   amarelo: ['#ffd84a', '#f2a900', 0xe0201b, 0xe0201b, 0xffffff, 0x17110d],
 };
 window.logo = (qual, pal = 'laranja') => {
-  const [F1, F2, OR, AM, CR, INK] = PAL[pal];
+  const [F1, F2, OR, AM, CR, INK] = PAL[pal] ?? PAL.laranja;
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(2160, 2160, false); document.body.innerHTML = ''; document.body.append(r.domElement); r.domElement.style.cssText = 'width:1080px;height:1080px;display:block';
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
   const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture; sc.environmentIntensity = 0.5;
@@ -60,6 +60,14 @@ window.logo = (qual, pal = 'laranja') => {
     for (const [ry, dx, dz] of [[0, 0, 1], [Math.PI / 2, 1, 0]]) { const l = new THREE.Group(); const a = T('DEU', 0.46, 0.05, M(INK)), b = T('CLIP', 0.46, 0.05, M(OR)); a.position.y = 0.3; b.position.y = -0.3; l.add(a, b); l.position.set(dx * 0.875, -0.22, dz * 0.875); l.rotation.y = ry; g.add(l); }
     const cb = S(new THREE.CylinderGeometry(0.4, 0.3, 1.9, 64), M(INK)); cb.position.y = -1.85; g.add(cb);
     g.rotation.set(0.16, -0.5, -0.2); g.position.set(0.05, 0.02, 0); g.scale.setScalar(0.98);
+  }
+  if (qual === 4) { // globo + DC
+    const [f1, f2, mar, terra, cD, cC, placa] = { azul: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0], azulplaca: ['#1c49c4', '#050f30', 0x0d2f96, 0x5aa0ff, 0xffffff, 0xe3201b, 0xffc20e], laranja: ['#5a1a08', '#140a07', 0x2a1d17, 0xff4212, 0xfff1dc, 0xffc20e, 0] }[pal];
+    const az = pal !== 'laranja'; fundo(f1, f2); luz(az ? 0x4d8dff : 0xff5a20, 60, 4, -2, 3); luz(az ? 0x9cc4ff : 0xffc060, 40, -4, 3, -2);
+    const y = placa ? 0.22 : 0, g = globo(1.68, -52, terra, mar); g.rotation.set(0.12, 0, 0.16); g.position.y = y; sc.add(g);
+    const anel = S(new THREE.TorusGeometry(2.08, 0.1, 32, 160), M(0xffffff)); anel.rotation.set(1.28, 0.32, 0); anel.position.y = y; sc.add(anel);
+    const L = new THREE.Group(), D = T('D', 1.42, 0.42, M(cD), M(az ? 0xa9bfe8 : 0xc9a57c)), C = T('C', 1.42, 0.42, M(cC), M(az ? 0x8c0f10 : 0xb97a00)); D.position.set(-0.56, 0.06, 0); C.position.set(0.56, -0.06, 0.22); L.add(D, C); L.position.set(0, y - 0.02, 1.75); L.rotation.set(-0.08, 0.24, 0.05); sc.add(L);
+    if (placa) { const p = new THREE.Group(), b = S(new RoundedBoxGeometry(2.3, 0.5, 0.3, 8, 0.12), M(placa)), n = T('NOTÍCIAS', 0.26, 0.06, M(0x0a1638)); n.position.z = 0.15; p.add(b, n); p.position.set(0, -1.13, 2.1); p.rotation.copy(L.rotation); sc.add(p); }
   }
   r.render(sc, cam);
 };
