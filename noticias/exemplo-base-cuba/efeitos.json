@@ -1,0 +1,23 @@
+[
+["grave", 0, "atacaram", 0, 0.35],
+["sopro", 1, "", -0.3, 0.5],
+["sopro", 7, "E", -0.2, 0.4],
+["papel", 4, "", 0, 0.12],
+["pop", 0, "base", -0.05, 0.22],
+["pop", 1, "Guantánamo", -0.05, 0.22],
+["pop", 2, "São", -0.05, 0.22],
+["pop", 3, "Cuba", -0.05, 0.22],
+["pop", 3, "americanos", -0.05, 0.22],
+["pop", 4, "concordarem", -0.05, 0.22],
+["pop", 4, "embora", -0.05, 0.22],
+["pop", 5, "preço", -0.05, 0.22],
+["pop", 5, "Cerca", -0.05, 0.22],
+["pop", 6, "ilegal", -0.05, 0.22],
+["pop", 7, "Washington", -0.05, 0.22],
+["pop", 8, "siga", -0.05, 0.22],
+["papel", 6, "desconta", -0.5, 0.09],
+["papel", 6, "desconta", -0.34, 0.09],
+["papel", 6, "desconta", -0.18, 0.09],
+["papel", 6, "desconta", -0.02, 0.09],
+["papel", 6, "desconta", 0.14, 0.09]
+]
