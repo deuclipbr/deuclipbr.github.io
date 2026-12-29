@@ -1,0 +1,3 @@
+const { chromium } = require('playwright'), path = require('path'); const o = path.resolve(__dirname, '../out/logo');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  await Promise.all([['deitado', 1920, 1080], ['em-pe', 1080, 1920]].map(async ([n, w, h]) => { const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', (e) => console.log(e.message)); await p.setContent('<body style="margin:0"></body>'); await p.addScriptTag({ path: o + '/logo.js' }); await p.evaluate(([w, h]) => logo(5, 'laranja', w, h), [w, h]); await p.screenshot({ path: `${o}/fundo-${n}.png`, timeout: 90000 }); })); await b.close(); })();
