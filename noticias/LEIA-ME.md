@@ -19,7 +19,12 @@ $P kit/narrar.py PASTA                  # roteiro.json -> voz e tempo de cada pa
 $P kit/montar.py PASTA CLIMA            # voz, trilha do clima e legendas; mostra o tempo das palavras
 node kit/render.cjs PASTA 0 2 5 9       # folha.jpg só com esses segundos, para conferir
 node kit/render.cjs PASTA               # video.mp4 e capa.jpg, cerca de 1 minuto
+bash kit/entregar.sh PASTA NN "Título"  # tranca e envia para a branch entrega, só depois da revisão
 ```
+
+## Entrega
+
+`entregar.sh` criptografa a pasta `NN - DD-MM - Título` com `kit/chave_publica.pem` e põe em `diario/AAAA-MM-DD.tar.cms` na branch `entrega`. Só o computador da pessoa tem a chave que abre; ela nunca vem para cá. `NN` é o próximo número da coluna Nº de `historico.md`. Nunca enviar vídeo sem criptografia para o repositório.
 
 ## Trilha: cada assunto com a sua música de filme
 
