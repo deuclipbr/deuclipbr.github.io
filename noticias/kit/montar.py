@@ -32,7 +32,9 @@ SOM = dict(pop=lambda x=T(.12): np.sin(2*np.pi*(420*x+900*x*x))*np.exp(-x*35),
 for tipo, i, w, aj, vol in json.load(open('efeitos.json')): add(fx, SOM[tipo](), C[i]['ini']+(C[i]['p'][w] if w else 0)+aj, vol)
 # mistura: a música abaixa enquanto alguém fala, volta nas pausas, e perde um pouco da faixa da voz (1-4 kHz)
 m = trilha(CLIMA, TOT-3.6, TOT); F = np.fft.rfft(m, axis=0); h = np.fft.rfftfreq(N, 1/SR); F *= (1-.4*np.exp(-(np.log2(np.maximum(h, 1)/2000)/1)**2))[:, None]; m = np.fft.irfft(F, N, axis=0)
-fala = np.convolve((np.convolve(np.abs(voz), np.ones(2400)/2400, 'same') > .01).astype(float), np.hanning(24000)/np.hanning(24000).sum(), 'same')
+def media(x, k):  # np.convolve(x, k, 'same') por FFT: com janela de 24 mil amostras, a versão direta leva minutos
+    n = 2**int(np.ceil(np.log2(len(x)+len(k)))); a = (len(k)-1)//2; return np.fft.irfft(np.fft.rfft(x, n)*np.fft.rfft(k, n), n)[a:a+len(x)]
+fala = media((media(np.abs(voz), np.ones(2400)/2400) > .01).astype(float), np.hanning(24000)/np.hanning(24000).sum())
 voz *= .1/np.sqrt((voz[np.abs(voz) > .01]**2).mean()); mus = m*(10**(-9/20)*(1-fala)+10**(-17/20)*fala)[:, None]
 x = voz[:, None]+mus+fx[:, None]*.4; sf.write('som.wav', x/np.abs(x).max()*.95, SR)
 print('duração', TOT); [print(i, c['ini'], c['p']) for i, c in enumerate(C)]

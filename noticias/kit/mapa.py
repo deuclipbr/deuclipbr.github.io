@@ -15,7 +15,7 @@ def pega(u):
 def relevo(nome, z, lon, lat):
     n = 2**z; x0, x1 = int(mx(lon[0])*n), int(mx(lon[1])*n); y0, y1 = int(my(lat[1])*n), int(my(lat[0])*n); c = x1-x0+1
     assert c*(y1-y0+1) <= 220, f'{nome}: área grande demais para z={z}, use z menor'
-    with cf.ThreadPoolExecutor(8) as ex: T = list(ex.map(lambda p: np.array(Image.open(io.BytesIO(pega(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{p[0]}/{p[1]}.png'))).convert('RGB')).astype(float), [(x, y) for y in range(y0, y1+1) for x in range(x0, x1+1)]))
+    with cf.ThreadPoolExecutor(8) as ex: T = list(ex.map(lambda p: np.array(Image.open(io.BytesIO(pega(f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{p[0]%n}/{p[1]}.png'))).convert('RGB')).astype(float), [(x, y) for y in range(y0, y1+1) for x in range(x0, x1+1)]))
     a = np.vstack([np.hstack(T[i*c:(i+1)*c]) for i in range(y1-y0+1)]); h = a[..., 0]*256+a[..., 1]+a[..., 2]/256-32768
     gy, gx = np.gradient(h, 40075016/n/256); e = 5 if z < 9 else 2.2
     s = np.clip((1-e*gx*.7-e*gy*.7)/np.sqrt(1+(e*gx)**2+(e*gy)**2), .35, 1.5)[..., None]
