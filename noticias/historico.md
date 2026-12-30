@@ -11,3 +11,4 @@
 | 06 | 01/01/2027 | Cuba, 1959 | O que aconteceu em Cuba em 1º de janeiro de 1959? |
 | 07 | 02/01/2027 | Cuba e EUA, 1961 | Por que os EUA e Cuba romperam em 1961? |
 | 08 | 03/01/2027 | Brasil e França, fronteira | Por que o Brasil faz fronteira com a França? |
+| 09 | 30/12/2026 | PS Plus, jogos de janeiro de 2027 | O jogo grátis da PS Plus é seu? |
